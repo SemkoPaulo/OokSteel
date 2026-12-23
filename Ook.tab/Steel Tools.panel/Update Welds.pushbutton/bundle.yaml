@@ -1,0 +1,8 @@
+title: "Welds"
+tooltip:
+  en_us: "Switches the welds of the open view on and off. 3D view: shows or hides the weld bodies. Plan, section, elevation or detail: draws the weld symbols for the view scale (ticks = shop welds, crosses = site welds); press again to remove them together with the welds. After changing the view scale switch them off and on."
+  ru: "Включает и выключает сварку на открытом виде. 3D-вид: показывает или скрывает тела швов. План, разрез, фасад или узел: рисует обозначения швов под масштаб вида (засечки — заводские, крестики — монтажные), повторное нажатие убирает их вместе со швами. После смены масштаба выключите и включите снова."
+  de_de: "Schaltet die Nähte der offenen Ansicht ein und aus. 3D-Ansicht: zeigt oder verbirgt die Nahtkörper. Grundriss, Schnitt, Ansicht oder Detail: zeichnet Nahtsymbole im Maßstab der Ansicht (Striche = Werkstatt, Kreuze = Baustelle); erneutes Drücken entfernt sie samt den Nähten. Nach Maßstabsänderung aus- und wieder einschalten."
+  fr_fr: "Active et désactive les soudures de la vue ouverte. Vue 3D : affiche ou masque les cordons. Plan, coupe, élévation ou détail : dessine les symboles à l'échelle de la vue (traits = atelier, croix = chantier) ; un nouvel appui les enlève avec les soudures. Après un changement d'échelle, désactivez puis réactivez."
+  pl: "Włącza i wyłącza spoiny w otwartym widoku. Widok 3D: pokazuje lub ukrywa bryły spoin. Rzut, przekrój, elewacja lub detal: rysuje symbole spoin w skali widoku (kreski = warsztatowe, krzyżyki = montażowe); ponowne naciśnięcie usuwa je razem ze spoinami. Po zmianie skali wyłącz i włącz ponownie."
+author: "Instagram: @semko_paulo"

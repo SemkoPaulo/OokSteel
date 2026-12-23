@@ -1,0 +1,13 @@
+{
+    "builtin": "False",
+    "type": "extension",
+    "rocket_mode_compatible": "True",
+    "name": "OokSteel",
+    "description": "Steel connections for Revit 2022-2027: plates, bolts, welds, node views, dimensions, schedules",
+    "author": "Instagram: @semko_paulo",
+    "author_profile": "https://www.instagram.com/semko_paulo",
+    "url": "https://github.com/Kude5nik/OokSteel.git",
+    "website": "https://github.com/Kude5nik/OokSteel",
+    "image": "",
+    "dependencies": []
+}

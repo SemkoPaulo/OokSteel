@@ -1,0 +1,92 @@
+# Ook Steel: steel connections for Revit
+
+A pyRevit extension for Revit 2022–2027. It builds steel connections (plates, bolts, welds, cuts) between beams and columns that are already in your model. You do no strength calculation in it. It checks detailing rules (weld sizes, bolt spacing, edge distances) by EN 1993-1-8.
+
+Author: [Instagram: @semko_paulo](https://www.instagram.com/semko_paulo). Free for everyone, also for paid projects; selling the plugin needs the author's consent (see [LICENSE](LICENSE)).
+
+Only detailing is checked. The strength of a connection depends on the forces in the members and must be verified by calculation.
+
+## Install
+
+1. Install [pyRevit](https://github.com/pyrevitlabs/pyRevit/releases), version 6.5.5 or newer.
+2. In Revit open **pyRevit → Extensions**. In the part for adding your own extension paste the Git URL `https://github.com/Kude5nik/OokSteel.git` and press the add and install button.
+3. Revit loads the buttons. They are on the **Ook** tab.
+
+Without Git, or with an older pyRevit: download `OokSteel.zip` from [Releases](https://github.com/Kude5nik/OokSteel/releases), unblock it (right click → Properties → Unblock), unpack the folder `OokSteel.extension` into `%AppData%\pyRevit-Master\extensions` (or any folder added in pyRevit settings → Custom extension directories) and restart Revit.
+
+Use one way only. If the plugin is installed twice, it tells you where the copies are.
+
+If a new Revit version is installed later, run the pyRevit installer once more so that pyRevit appears in it. The plugin itself needs nothing.
+
+## Update
+
+- **Installed by Git URL:** press **pyRevit → Update**, then restart Revit.
+- **Installed from the ZIP:** close Revit, delete the old folder `OokSteel.extension` and put the new one in its place. Do not copy the new one over the old one: buttons that no longer exist would stay on the ribbon.
+
+Your connections and templates are stored in the project, so nothing is lost. The version is written at the top of the sizes window.
+
+## Beam to Column
+
+1. Press **Beam to Column**.
+2. Click the column and the beam, in any order. A beam that stands vertically (within 0.5°) counts as a column.
+3. Choose the connection type. The recommended types come first, with an olive frame and the reason. Then come the other types that fit, and then, in grey, those that do not fit these members, with the reason. **Hide unsuitable types** leaves the grey ones out. Each card is labelled **Pinned** or **Rigid**, and the buttons on top show only one kind. Point at a card to read its description and limits.
+4. Check the sizes. They are set from the member sizes; the main ones are highlighted. Sizes of parts that are switched off are hidden, and **Show additional sizes** shows the secondary ones. The present sizes are also written on the drawing. A value you type yourself stays: its **Auto** tick goes off and only you can switch it on again. Give one size (plate height, bolt pitch or edge distance) and the others follow, with the bolt pitch in steps of 5 mm. Sizes that you set yourself and that do not add up are reported in red. Errors are red, warnings yellow. **Show all checks** lists the passed ones too. **Fix** beside a failed check finds the nearest sizes that pass. **Build anyway** appears when only a requirement of a norm is not met: the connection is built and keeps the red status.
+5. Press **Create**. The whole connection is one undo step: **Ctrl+Z**.
+
+**Several beams at one column:** build the connections one after another. Column stiffeners at the same level are made once and used by both connections. If a type for several beams could take the beams already connected beside it (D1, D2, S1m to S3m, C1m to C3m), the plugin offers one connection for all of them. If parts of the new connection overlap a neighbouring one, a message says which parts, what to do, and lets you choose another type, remove the connection or keep it and correct it by hand; its status stays red.
+
+**Many connections at once:** select the members with a box before pressing the button. The plugin finds every place where a beam meets a column and builds the chosen type at each place.
+
+**Templates:** in the sizes window, **Save as template…** keeps the values under a name, for example "R1-1". Later you choose that template from the list.
+
+## Edit Connection
+
+Press the button and click any plate, bolt or weld of a connection. You can change its values and rebuild it, delete it, or **Replace with another…** type. Tick **Apply to all the same** to change every connection with the same type, members and values.
+
+## Node Views
+
+You get drawing views of one node: sections from the sides of the ViewCube and a cropped 3D view, all with your name ("Node 1 A", "Node 1 B", "Node 1 3D").
+
+- Select a part of a node, or any objects, then press the button.
+- Or crop a 3D view with its section box, select nothing and press the button.
+
+You can pick the scale, the sides and whether to turn the views to the column. Run it again to update the same views.
+
+Beams and columns cut off by the view get break lines. To add dimensions, open one of the sections and press **Dimensions**: you get bolt spacing, edge distances, plate sizes and gaps on this view. The first time you choose a dimension type of your project, afterwards the last type is used at once. The arrow under the button changes the type, **Connection Templates → Add dimensions** removes them; your own dimensions stay. In crowded nodes some dimensions have to be moved by hand.
+
+## Welds
+
+This button switches the welds of the open view on and off. In a 3D view it shows or hides the weld bodies. In a plan, section, elevation or detail it draws the weld symbols, sized for the view scale: ticks mean shop welds and crosses mean site welds. Press it again to remove them. After you change the view scale, switch the welds off and on.
+
+## Section Colors
+
+This button colours columns, beams, plates, bolts and welds with view filters: by the role of each part (columns, beams, ribs, end plates and so on) or by section and thickness. You get the same colours in 3D views, plans and sections. Materials are not changed.
+
+## Connection Templates
+
+**Check all connections** at the top of the window checks every connection again and colours its parts in the open view: green OK, yellow warnings, red errors. While the colours are shown, the window has a button to switch them off.
+
+You see every template with its connections. Here you can edit a template (all its connections are rebuilt), replace its connections with another type, select them, detach one from its template, rename or delete a template, and export or import templates to a file.
+
+**All connection types…** shows every connection type with its picture, one tab per category, without picking any members. Each card says how many such connections the model has.
+
+## Schedules
+
+Press **Add schedule** at the top of **Connection Templates** and choose bolts, plates, angles (total length in metres, or every length) or welds. The menu shows which parts your own schedules already list, so nothing is counted twice; it looks at the content, so a renamed, edited or copied schedule is recognised too. The new schedules are ordinary Revit schedules in English: rename them, change columns, standards and names as you like.
+
+Plates, angles, bolts and welds share the same parameters, so they fit in ordinary Revit schedules:
+
+| Parameter | Content |
+|---|---|
+| Standard, Profile Name | standard and name of plates, angles and bolts; type values, change them to your own norms, the plugin keeps your text |
+| Ook Weld Standard, Ook Weld Name | the same for welds; separate, so that welds do not come into your schedules of bolts |
+| Count by Metres | tick of the angles: running metres instead of single lengths |
+| Strength Class | class of the bolt |
+| Part Length | length of the plate, bolt or weld |
+| Assembly Mark | free for you |
+| Ook Mass | mass of the part; for a bolt with its nut and washers |
+| Ook Total Mass | the same value again, for a second column with totals |
+| Ook Size | size in one text, for example 20x165x450, M20x65 or z8 for a weld |
+| Ook Status, Ook Ship Mark, Ook Part Role | result of the check, shipping piece, role in the connection |
+
+After you change a part by hand, press **Check all connections**: length, mass and size are measured again.

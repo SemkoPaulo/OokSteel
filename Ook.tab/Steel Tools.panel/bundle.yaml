@@ -1,0 +1,8 @@
+# Tools shared by all connection categories, in the order of work.
+layout:
+  - Edit Connection
+  - Node Views
+  - Dimensions
+  - Update Welds
+  - Section Colors
+  - Connection Manager
