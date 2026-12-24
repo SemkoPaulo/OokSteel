@@ -49,18 +49,28 @@ Your connections and templates are stored in the project, so nothing is lost. Th
 1. Press **Beam to Column**.
 2. Click the column and the beam, in any order. A beam that stands vertically (within 0.5°) counts as a column.
 3. Choose the connection type. The recommended types come first, with an olive frame and the reason. Then come the other types that fit, and then, in grey, those that do not fit these members, with the reason. **Hide unsuitable types** leaves the grey ones out. Each card is labelled **Pinned** or **Rigid**, and the buttons on top show only one kind. Point at a card to read its description and limits.
-4. Check the sizes. They are set from the member sizes; the main ones are highlighted. Sizes of parts that are switched off are hidden, and **Show additional sizes** shows the secondary ones. The present sizes are also written on the drawing. A value you type yourself stays: its **Auto** tick goes off and only you can switch it on again. Give one size (plate height, bolt pitch or edge distance) and the others follow, with the bolt pitch in steps of 5 mm. Sizes that you set yourself and that do not add up are reported in red. Errors are red, warnings yellow. **Show all checks** lists the passed ones too. **Fix** beside a failed check finds the nearest sizes that pass. **Build anyway** appears when only a requirement of a norm is not met: the connection is built and keeps the red status.
+4. Check the sizes. They are set from the member sizes; the main ones are highlighted. Sizes of parts that are switched off are hidden, and **Show additional sizes** shows the secondary ones. The present sizes are also written on the drawing. A value you type yourself stays: its **Auto** tick goes off and only you can switch it on again. Give one size (plate height, bolt pitch or edge distance) and the others follow, with the bolt pitch in steps of 5 mm. Sizes that you set yourself and that do not add up are reported in red. A failed check says what has happened and what is needed, in one of three kinds: ✖ cannot be built, § a norm is not met, ▲ advice. Click it to see which sizes to change. The reason why **Create** is off stands above the button. **Show all checks** lists the passed ones too. **Fix** beside a failed check finds the nearest sizes that pass. **Build anyway** appears when only a requirement of a norm is not met: the connection is built and keeps the red status.
 5. Press **Create**. The whole connection is one undo step: **Ctrl+Z**.
 
-**Several beams at one column:** select the column with its beams (up to 6). For an I column with main beams at its flanges and secondary beams at its web, the plugin offers common nodes (K1 to K5) that set all the beams in one step, in the middle of the column and at its top, also for sloped roofs. Otherwise set the type and the sizes beam after beam, then all connections are built together and checked for overlaps. You can also build them one after another. Column stiffeners at the same level are made once and used by both connections. If a type for several beams could take the beams already connected beside it (D1, D2, S1m to S3m, C1m to C3m), the plugin offers one connection for all of them. If parts of the new connection overlap a neighbouring one, a message says which parts, what to do, and lets you choose another type, remove the connection or keep it and correct it by hand; its status stays red.
+**Several beams at one column:** select the column with its beams (up to 6). For an I column with main beams at its flanges and secondary beams at its web, the plugin offers common nodes (K1 to K5) that set all the beams in one step, in the middle of the column and at its top, also for sloped roofs. For a tube column, K6 gives every beam round it a fin plate. Otherwise set the type and the sizes beam after beam, then all connections are built together and checked for overlaps. You can also build them one after another. Column stiffeners at the same level are made once and used by both connections. If a type for several beams could take the beams already connected beside it (D1, D2, S1m to S3m, C1m to C3m), the plugin offers one connection for all of them. If parts of the new connection overlap a neighbouring one, a message says which parts, what to do, and lets you choose another type, remove the connection or keep it and correct it by hand; its status stays red.
 
 **Many connections at once:** select the members with a box before pressing the button. The plugin finds every place where a beam meets a column and builds the chosen type at each place.
 
-**Templates:** in the sizes window, **Save as template…** keeps the values under a name, for example "R1-1". Later you choose that template from the list.
+**Templates:** a template keeps the sizes of one connection type under a name, for example "R1-T1". Make and assign it in **Connection Manager**: select a line with connections and press **Make a template…**. The sizes window shows the template only for connections that follow one. For repeating nodes you usually need no template: see the node types in "Already in the project".
+
+## Node types
+
+Every node gets a type by itself, like the types of a Revit family: the first K2 is **K2-1**, one with other sizes **K2-2**. A type holds the sections, all connections of the node and their sizes. You can rename it in **Connection Manager**.
+
+- **Place it again:** select a column and beams of the same sections at the same angles. The row **Already in the project** stands above the recommended types and shows how many such nodes there are. A click places the node at once, without the sizes window; it works for many places too.
+- **Change it:** after **Edit Connection** the plugin asks once: change all K2-1, or only this one as a new type.
+- **Change parts by hand:** move, turn, resize, delete or copy parts of a node with the usual Revit tools. After the first change a small panel appears and does not disturb you. When you are ready, press its button (or **Edit Connection**) and choose: apply the changes to all the same nodes, save them as a new type, or put the node back as it was. The plugin does not check sizes changed by hand, and such a type can be placed only at the same sections, angles and number of beams. A new part is noticed when it is a copy of a part of the node.
+- **Select Node** selects all parts of a node by any one of them.
+- Parts copied with Revit's own **Copy** are not a connection: the beams there are not cut. Place the type instead.
 
 ## Edit Connection
 
-Press the button and click any plate, bolt or weld of a connection. You can change its values and rebuild it, delete it, or **Replace with another…** type. Tick **Apply to all the same** to change every connection with the same type, members and values.
+Press the button and click any plate, bolt or weld of a connection. You can change its values and rebuild it, delete it, or **Replace with another…** type. After a change the plugin asks whether to change all nodes of the same type or only this one.
 
 ## Node Views
 
@@ -83,9 +93,9 @@ This button colours columns, beams, plates, bolts and welds with view filters: b
 
 ## Connection Manager
 
-**Check all connections** at the top of the window checks every connection again and colours its parts in the open view: green OK, yellow warnings, red errors. While the colours are shown, the window has a button to switch them off.
+**Check all connections** at the top of the window checks every connection again and colours its parts in the open view: green OK, yellow warnings, red errors. A list shows every connection with remarks and what they are; a click selects and shows it in the model. Tick **Checked by me** at a yellow one that you have looked at: it turns green until its sizes or remarks change. A connection corrected by hand is yellow, because the plugin does not check sizes changed by hand. While the colours are shown, Connection Manager has a button to switch them off.
 
-You see every template with its connections. Here you can edit a template (all its connections are rebuilt), replace its connections with another type, select them, detach one from its template, rename or delete a template. The window shows only the actions that suit the selected line.
+You see the node types with the number of their nodes: select them, rename a type, delete an unused type or its connections. Below stands every template with its connections. Here you can make a template from connections, edit a template (all its connections are rebuilt), replace its connections with another type, select them, detach one from its template, rename or delete a template. The window shows only the actions that suit the selected line.
 
 **All connection types…** shows every connection type with its picture, one tab per category, without picking any members. Each card says how many such connections the model has.
 
