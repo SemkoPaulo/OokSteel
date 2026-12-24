@@ -52,7 +52,7 @@ Your connections and templates are stored in the project, so nothing is lost. Th
 4. Check the sizes. They are set from the member sizes; the main ones are highlighted. Sizes of parts that are switched off are hidden, and **Show additional sizes** shows the secondary ones. The present sizes are also written on the drawing. A value you type yourself stays: its **Auto** tick goes off and only you can switch it on again. Give one size (plate height, bolt pitch or edge distance) and the others follow, with the bolt pitch in steps of 5 mm. Sizes that you set yourself and that do not add up are reported in red. Errors are red, warnings yellow. **Show all checks** lists the passed ones too. **Fix** beside a failed check finds the nearest sizes that pass. **Build anyway** appears when only a requirement of a norm is not met: the connection is built and keeps the red status.
 5. Press **Create**. The whole connection is one undo step: **Ctrl+Z**.
 
-**Several beams at one column:** select the column with its beams (up to 6). Set the type and the sizes beam after beam, then all connections are built together and checked for overlaps. You can also build them one after another. Column stiffeners at the same level are made once and used by both connections. If a type for several beams could take the beams already connected beside it (D1, D2, S1m to S3m, C1m to C3m), the plugin offers one connection for all of them. If parts of the new connection overlap a neighbouring one, a message says which parts, what to do, and lets you choose another type, remove the connection or keep it and correct it by hand; its status stays red.
+**Several beams at one column:** select the column with its beams (up to 6). For an I column with main beams at its flanges and secondary beams at its web, the plugin offers common nodes (K1 to K5) that set all the beams in one step, in the middle of the column and at its top, also for sloped roofs. Otherwise set the type and the sizes beam after beam, then all connections are built together and checked for overlaps. You can also build them one after another. Column stiffeners at the same level are made once and used by both connections. If a type for several beams could take the beams already connected beside it (D1, D2, S1m to S3m, C1m to C3m), the plugin offers one connection for all of them. If parts of the new connection overlap a neighbouring one, a message says which parts, what to do, and lets you choose another type, remove the connection or keep it and correct it by hand; its status stays red.
 
 **Many connections at once:** select the members with a box before pressing the button. The plugin finds every place where a beam meets a column and builds the chosen type at each place.
 
@@ -71,7 +71,7 @@ You get drawing views of one node: sections from the sides of the ViewCube and a
 
 You can pick the scale, the sides and whether to turn the views to the column. Run it again to update the same views.
 
-Beams and columns cut off by the view get break lines. To add dimensions, open one of the sections and press **Dimensions**: you get bolt spacing, edge distances, plate sizes and gaps on this view. The first time you choose a dimension type of your project, afterwards the last type is used at once. The arrow under the button changes the type, **Connection Templates → Add dimensions** removes them; your own dimensions stay. In crowded nodes some dimensions have to be moved by hand.
+Beams and columns cut off by the view get break lines. To add dimensions, open one of the sections and press **Dimensions**: you get bolt spacing, edge distances, plate sizes and gaps on this view. The first time you choose a dimension type of your project, afterwards the last type is used at once. The arrow under the button changes the type, to remove them, select them in the view and delete them; your own dimensions stay. In crowded nodes some dimensions have to be moved by hand.
 
 ## Welds
 
@@ -81,17 +81,17 @@ This button switches the welds of the open view on and off. In a 3D view it show
 
 This button colours columns, beams, plates, bolts and welds with view filters: by the role of each part (columns, beams, ribs, end plates and so on) or by section and thickness. You get the same colours in 3D views, plans and sections. Materials are not changed.
 
-## Connection Templates
+## Connection Manager
 
 **Check all connections** at the top of the window checks every connection again and colours its parts in the open view: green OK, yellow warnings, red errors. While the colours are shown, the window has a button to switch them off.
 
-You see every template with its connections. Here you can edit a template (all its connections are rebuilt), replace its connections with another type, select them, detach one from its template, rename or delete a template, and export or import templates to a file.
+You see every template with its connections. Here you can edit a template (all its connections are rebuilt), replace its connections with another type, select them, detach one from its template, rename or delete a template. The window shows only the actions that suit the selected line.
 
 **All connection types…** shows every connection type with its picture, one tab per category, without picking any members. Each card says how many such connections the model has.
 
 ## Schedules
 
-Press **Add schedule** at the top of **Connection Templates** and choose bolts, plates, angles (total length in metres, or every length) or welds. The menu shows which parts your own schedules already list, so nothing is counted twice; it looks at the content, so a renamed, edited or copied schedule is recognised too. The new schedules are ordinary Revit schedules in English: rename them, change columns, standards and names as you like.
+Press **Add schedule** at the top of **Connection Manager** and choose bolts, plates, angles (total length in metres, or every length) or welds. The menu shows which parts your own schedules already list, so nothing is counted twice; it looks at the content, so a renamed, edited or copied schedule is recognised too. The new schedules are ordinary Revit schedules in English: rename them, change columns, standards and names as you like.
 
 Plates, angles, bolts and welds share the same parameters, so they fit in ordinary Revit schedules:
 
