@@ -3,3 +3,4 @@
 __pycache__/
 dlls/*/*
 !dlls/*/Ook.Steel.dll
+!dlls/*/families/
